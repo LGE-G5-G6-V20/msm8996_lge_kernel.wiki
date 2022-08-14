@@ -65,5 +65,14 @@ For features with an appended asterisk, refer to the section right below this ta
 ### What doesn't work
 
 > * Calls over 4G (It's not a kernel issue, but actually a result of LGE not open-sourcing their VoLTE blobs.)
+> * Camera (Isn't picked up by the roms, and kernel shows no signs of having issues with it)
 
 We might be missing some of those phones' features, so this section will be updated to include them as we discover and/or fix things.
+
+### Possible steps to get the features working
+
+> * The infrared blaster currently hangs after sending a pattern, only responding again after suspending and resuming. Possible approaches are altering the IR Hal to deal with that; finding a way to force the driver to "restart" a few milliseconds after sending the pattern; or tracking the bug down to qcom's serial drivers, since IR worked on older revisions of 3.18.
+
+> * Camera isn't even picked up by the roms yet, and its logs don't differ all that much from 3.18. Doesn't appear to be a kernel issue, but the same happened with audio. Either way, we could be missing a critical commit in the kernel or a blob config in the roms.
+
+> * While not listed above, the fuel gauge's slow update on userspace could be an issue. The battery readings update too slowly, and can't keep up with the phones' power consumption on heavier loads. At least the V20 is confirmed to suffer from this.
