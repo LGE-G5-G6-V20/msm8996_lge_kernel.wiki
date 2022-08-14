@@ -6,6 +6,14 @@ This section is dedicated to the improvements we are going to make on the kernel
 
 ***
 
+* ~~Build using OPTIMIZE_FOR_PERFORMANCE (O2), the default for the standard linux kernel, instead of OPTIMIZE_FOR_SIZE (Os).~~ - Done
+
+Commit: 
+
+https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b6a9597a40241b4d0acae66f392f5152c466ad72
+
+***
+
 * Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.
 
 ***
