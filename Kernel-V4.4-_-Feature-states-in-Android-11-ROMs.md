@@ -45,7 +45,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Wireless Charging | Unavailable | Works | Unavailable
 |Microphone | Works | Works | Works
 |FM Radio | Works | Not working | Works
-|USB charging | Works* | Works* | Works*
+|USB charging | Works | Works | Works
 |USB OTG | Works* | Untested | Works*
 |Audio over HDMI | Works* | Untested | Works*
 |Temp sensors | Works | Works | Works
@@ -57,7 +57,6 @@ For features with an appended asterisk, refer to the section right below this ta
 
 ### What works, but is either finicky or has major caveats:
 
-> * USB Charging (with a minor caveat of not charging on a PC USB port when in PTP or No data transfer modes)
 > * USB OTG (Most of the time it works, but a few states such as PWRED_ACCESSORY aren't as feature complete as they should be)
 > * Audio over HDMI, which is actually played through the phone's speakers or jack for now.
 > * Infrared (Kernel-side too, it's been buggy for years, but some improvements were done in the suspend modes) (G5/V20)
