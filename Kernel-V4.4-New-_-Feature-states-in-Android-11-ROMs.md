@@ -68,4 +68,4 @@ We might be missing some of those phones' features, so this section will be upda
 
 > * The infrared blaster currently hangs after sending a pattern, only responding again after suspending and resuming. Possible approaches are altering the IR Hal to deal with that; finding a way to force the driver to "restart" a few milliseconds after sending the pattern; or tracking the bug down to qcom's serial drivers, since IR worked on older revisions of 3.18.
 
-> * Camera isn't even picked up by the roms yet, and its logs don't differ all that much from 3.18. Doesn't appear to be a kernel issue, but the same happened with audio. Either way, we could be missing a critical commit in the kernel or a blob config in the roms.
+> * Camera issues seem to stem from something very small, but critical to that subsystem. Looking at the logs and finding out what exactly is failing then trying to fix it is the go-to approach.
