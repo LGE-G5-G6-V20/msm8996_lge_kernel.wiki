@@ -97,7 +97,7 @@ https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/539d8bc35df67c1d512c7
 
 ***
 
-* It might be possible to backport some of the commits from this [V30 source](https://github.com/EmanuelCN/android_kernel_lge_sdm845/commits/twelve).
+* It might be possible to backport some of the commits from this [V40 source](https://github.com/EmanuelCN/android_kernel_lge_sdm845/commits/twelve).
 
 ***
 
