@@ -6,7 +6,7 @@ Swan2000 also had some exclusive additions, namely [KCAL control](https://github
 
 So with all that in mind, let's go over what can be added later to help optimize things further, separated by kernel type (stable branch for LOS compatibility, and Swan2000 being the fully custom kernel).
 
-## Stable branch (which also goes into Swan2000)
+## Stable branch adjustments (which also goes into Swan2000)
 
 * Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.
 
