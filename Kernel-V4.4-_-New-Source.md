@@ -18,3 +18,9 @@ Many of the fixes and adjustments to LGE_8996 were also ported to this newer sou
 In short, all of the steps done to get the old source working on the lge trio still apply to this newer source, with the amount of commit and their hashes being the only major difference on most of them.
 
 There were also no regressions that could be found at the moment, so it appears the source can be used as the default and so we'll be moving forward with it, which means that all the next developments will be documented in the new source's pages.
+
+## Are there any new fixes?
+
+Nothing major, only the Audio over HDMI issue has been solved compared to the older source for now, those will be added to 4.4-new's pages.
+
+So since almost all of the fixes on this source are actually shared by the older one, please refer to that one in order to find out what we've been doing to port 4.4 over to LGE_8996.
