@@ -47,7 +47,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Audio over HDMI | Works | Unavailable | Works
 |Temp sensors | Works | Works | Works
 |Infrared | Works* | Works* | Works*
-|Camera | Not working | Not working | Not working
+|Camera | Untested | Untested | Works*
 |Ethernet over USBC | Unavailable? | Unavailable? | Untested
 |Modules support | Not working | Unavailable | Unavailable
 |Waterproof property | Unavailable | Not working | Unavailable
@@ -56,16 +56,15 @@ For features with an appended asterisk, refer to the section right below this ta
 
 > * USB OTG (Most of the time it works, but a few states such as PWRED_ACCESSORY aren't as feature complete as they should be)
 > * Infrared (Kernel-side too, it's been buggy for years, but some improvements were done in the suspend modes) (G5/V20)
+> * Camera (freezes randomly on the V20, and we're not sure if it's due to LGE's code in the kernel, or blob issues)
 
 ### What doesn't work
 
 > * Calls over 4G (It's not a kernel issue, but actually a result of LGE not open-sourcing their VoLTE frameworks)
-> * Camera (Kernel seems to register the sensors and everything appears to be picked up correctly. But trying to use the camera results in a black screen with logcat pointing some errors while the kernel shows no signs of having issues with it)
+
 
 We might be missing some of those phones' features, so this section will be updated to include them as we discover and/or fix things.
 
-### Possible steps to get the features working
+### Possible steps to get the remaining features working
 
 > * The infrared blaster currently hangs after sending a pattern, only responding again after suspending and resuming. Possible approaches are altering the IR Hal to deal with that; finding a way to force the driver to "restart" a few milliseconds after sending the pattern; or tracking the bug down to qcom's serial drivers, since IR worked on older revisions of 3.18.
-
-> * Camera issues seem to stem from something very small, but critical to that subsystem. Looking at the logs and finding out what exactly is failing then trying to fix it is the go-to approach.
