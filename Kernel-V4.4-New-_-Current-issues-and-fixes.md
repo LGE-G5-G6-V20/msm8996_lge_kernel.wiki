@@ -2,7 +2,7 @@
 
 * ~Audio over HDMI doesn't work: Audio gets routed to the phone's speakers instead. Happens on V20 and G5~ - Fixed, see the `Fixes` section below.
 
-* Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.
+* ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 at least.
 
 * Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.
 
@@ -20,7 +20,7 @@
 
 ### Camera:
 
-> Not completely fixed yet, but we already have some fixes in place:
+> Not sure if it works for all phones yet, but it's confirmed to work on V20 now and we already have some fixes in place:
 >
 > [Disable MSM's legacy camera](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c198d5e198132c00d9bee3e7d7f5c13bd5d0719e)
 >
@@ -30,7 +30,17 @@
 >
 > [Make LGE additions be easier to toggle.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/51bf290f6bfeda89a075afe91fe0fde792bc37bf)
 >
-> Those aren't enough to get camera fully working yet, so there's more to come.
+> [msm: camera: sensor: Fix video node creation](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0b503883f2d7b827106af37e41ac2eb97b53715f)
+>
+> [Revert "msm: camera: sensor: Add OIS read functionality"](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0eb976a86fbe546bf88a550f65704aa11bfe9118)
+>
+> [msm: camera: isp: Fix memory leaks in vfe probe](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/3f6e998db7a8ba29045fb4f0a7fb2a21b2b72608)
+>
+> [camera: isp: Add an LGE ifdef for vfe_fuse attribution.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1b7c61b35d4f8c9b70fdc80c3dee69b1830eb01b)
+>
+> [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2b28d7b029d628eab1501ba4b49449147e12da50)
+>
+> It's a good idea to go back and see if any of those commits can be reverted later.
 
 ### Infrared
 
