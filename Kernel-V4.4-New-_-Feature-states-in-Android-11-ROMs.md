@@ -47,7 +47,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Audio over HDMI | Works | Unavailable | Works
 |Temp sensors | Works | Works | Works
 |Infrared | Works* | Works* | Works*
-|Camera | Untested | Untested | Works*
+|Camera | Untested | Works | Works*
 |Ethernet over USBC | Unavailable? | Unavailable? | Untested
 |Modules support | Not working | Unavailable | Unavailable
 |Waterproof property | Unavailable | Not working | Unavailable
