@@ -2,7 +2,7 @@
 
 * ~Audio over HDMI doesn't work: Audio gets routed to the phone's speakers instead. Happens on V20 and G5~ - Fixed, see the `Fixes` section below.
 
-* ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 at least.
+* ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 and G6 at least.
 
 * Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.
 
@@ -20,7 +20,7 @@
 
 ### Camera:
 
-> Not sure if it works for all phones yet, but it's confirmed to work on V20 now and we already have some fixes in place:
+> Not sure if it works for all phones yet, but it's confirmed to work on V20 & G6 now and we already have some fixes in place:
 >
 > [Disable MSM's legacy camera](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c198d5e198132c00d9bee3e7d7f5c13bd5d0719e)
 >
@@ -40,7 +40,7 @@
 >
 > [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2b28d7b029d628eab1501ba4b49449147e12da50)
 >
-> [defconfig: Disable LGE_CAM_PREVIEW_TUNE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0a5e34eaab05281936f89d8bb4c85617b021945a)
+> [defconfig: Disable LGE_CAM_PREVIEW_TUNE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/91a460bb811761d474ae2983a7574c2ae4e50f08)
 >
 > It's a good idea to go back and see if any of those commits can be reverted later.
 
