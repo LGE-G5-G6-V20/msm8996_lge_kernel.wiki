@@ -46,7 +46,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |USB OTG | Works* | Untested | Works*
 |Audio over HDMI | Works | Unavailable | Works
 |Temp sensors | Works | Works | Works
-|Infrared | Works* | Works* | Works*
+|Infrared | Works* | Unavailable | Works*
 |Camera | Untested | Works | Works*
 |Ethernet over USBC | Unavailable? | Unavailable? | Works
 |Modules support | Not working | Unavailable | Unavailable
