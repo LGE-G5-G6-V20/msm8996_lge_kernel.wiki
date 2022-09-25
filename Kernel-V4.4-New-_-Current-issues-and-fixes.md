@@ -2,7 +2,7 @@
 
 * ~Audio over HDMI doesn't work: Audio gets routed to the phone's speakers instead. Happens on V20 and G5~ - Fixed, see the `Fixes` section below.
 
-* ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 and G6 at least.
+* ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 and G6 at least. Details in the `Fixes` section below.
 
 * Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.
 
@@ -44,7 +44,7 @@
 >
 > It's a good idea to go back and see if any of those commits can be reverted later.
 
-### Infrared
+### Infrared:
 
 > As of yet, we only have a single commit that helps it work better: 
 > 
