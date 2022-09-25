@@ -48,7 +48,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Temp sensors | Works | Works | Works
 |Infrared | Works* | Works* | Works*
 |Camera | Untested | Works | Works*
-|Ethernet over USBC | Unavailable? | Unavailable? | Untested
+|Ethernet over USBC | Unavailable? | Unavailable? | Works
 |Modules support | Not working | Unavailable | Unavailable
 |Waterproof property | Unavailable | Not working | Unavailable
 
