@@ -28,17 +28,19 @@
 >
 > [Adjust the LGE ifdefs in msmb_camera.h](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2a76a9721426a87355551e54eda9804fc419066e)
 >
-> [Make LGE additions be easier to toggle.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/51bf290f6bfeda89a075afe91fe0fde792bc37bf)
+> [Make LGE additions be easier to toggle](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/51bf290f6bfeda89a075afe91fe0fde792bc37bf)
 >
 > [msm: camera: sensor: Fix video node creation](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0b503883f2d7b827106af37e41ac2eb97b53715f)
 >
-> [Revert "msm: camera: sensor: Add OIS read functionality"](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0eb976a86fbe546bf88a550f65704aa11bfe9118)
+> [~~Revert "msm: camera: sensor: Add OIS read functionality"~~](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0eb976a86fbe546bf88a550f65704aa11bfe9118) - Removed, doesn't help.
 >
 > [msm: camera: isp: Fix memory leaks in vfe probe](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/3f6e998db7a8ba29045fb4f0a7fb2a21b2b72608)
 >
-> [camera: isp: Add an LGE ifdef for vfe_fuse attribution.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1b7c61b35d4f8c9b70fdc80c3dee69b1830eb01b)
+> [camera: isp: Add an LGE ifdef for vfe_fuse attribution](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1b7c61b35d4f8c9b70fdc80c3dee69b1830eb01b)
 >
-> [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2b28d7b029d628eab1501ba4b49449147e12da50)
+> [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2b28d7b029d628eab1501ba4b49449147e12da50)
+>
+> [defconfig: Disable LGE_CAM_PREVIEW_TUNE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0a5e34eaab05281936f89d8bb4c85617b021945a)
 >
 > It's a good idea to go back and see if any of those commits can be reverted later.
 
