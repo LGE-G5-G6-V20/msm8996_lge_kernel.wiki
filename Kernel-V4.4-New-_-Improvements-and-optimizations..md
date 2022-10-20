@@ -21,7 +21,7 @@ Commits: From [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/
 
 ## Swan2000-exclusive adjustments (which includes things that conflict with LOS's guidelines)
 
-* Update the undervolt curve of the CPU and GPU and add the possibility of toggling unsafe undervolts through a kernel CONFIG.
+* ~~Update the undervolt curve of the CPU and GPU and add the possibility of toggling unsafe undervolts through a kernel CONFIG.~~ - Done in [this commit](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b3398e97f1a1897395cef9296d50b5f5fa096cbb).
 
 * Add some ARM routine optimizations, such as the ones from [xiaomi vayu](https://github.com/Jebaitedneko/android_kernel_xiaomi_vayu/commits/backport-arm64-opti).
 
