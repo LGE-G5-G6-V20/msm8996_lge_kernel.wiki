@@ -18,6 +18,10 @@
 >
 > And adding some adjustments to G5 and G6 such as: [This one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e0199ae78d6d8eac7ee2104fb75d3968e308d26d) and also [this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/34b4213ab100ee77e8079014601faddc118cadfb) seems to have fixed audio as a whole for all phones.
 
+### Audio over headphone jack on G5.
+
+> That one was a rather simple fix, we only had to remove some sink widgets by cherry-picking [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f80233664e2cbeb45a96175155a4d10cad8b4b28).
+
 ### Camera:
 
 > Not sure if it works for all phones yet, but it's confirmed to work on V20 & G6 now and we already have some fixes in place:
