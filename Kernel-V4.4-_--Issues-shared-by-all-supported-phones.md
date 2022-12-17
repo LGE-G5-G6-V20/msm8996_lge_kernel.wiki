@@ -1,4 +1,4 @@
-# Issues shared by all supported phones (all fixed as of late)
+# Issues shared by all supported phones (all fixed as of late and those work just like they did in 3.18)
 
 ### History:
 
@@ -8,4 +8,4 @@
 
 >Cleaning up LGE's DAI links and refactoring the code to use newer and better routines based on lge's msm8998 source had audio working in 4.4, although some minor issues such as Audio through HDMI actually being routed to the phone's outputs and not the Monitor/TV. The commits related to those audio fixes range from [this one](https://github.com/stendro/msm8996_lge_kernel/commit/52cb06ee20d64da1d7713c8766c836b75beb95aa) to [this one](https://github.com/stendro/msm8996_lge_kernel/commit/b38f1d8e7217ee15cae53848bdb4291270c4b737). Now it doesn't need that LINK_ID_BASE define anymore, making the code a bit more fail-proof after caf updates.
 
->Camera currently doesn't work, and so far it isn't even picked up by the kernel at all. IR Blaster works just the same as 3.18, which is to say, it barely does, but improvements in the suspend routines were made and it responds a bit better now.
+>~~Camera currently doesn't work, and so far it isn't even picked up by the kernel at all.~~(works now) IR Blaster works just the same as 3.18, which is to say, it barely does, but improvements in the suspend routines were made and it responds a bit better now.
