@@ -54,7 +54,7 @@ For features with an appended asterisk, refer to the section right below this ta
 
 ### What works, but is either finicky or has major caveats:
 
-> * USB OTG (Most of the time it works, but a few states such as PWRED_ACCESSORY aren't as feature complete as they should be)
+> * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be)
 > * Infrared (Kernel-side too, it's been buggy for years, but some improvements were done in the suspend modes) (G5/V20)
 > * Camera (freezes randomly on the V20, and we're not sure if it's due to LGE's code in the kernel, or blob issues)
 
