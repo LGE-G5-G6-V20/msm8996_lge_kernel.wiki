@@ -64,4 +64,10 @@ Commits: From [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/
 
 >[selinux perf improvements](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/7e67aa242fed095ed7c96353c66a9b1e78a325c3)
 
+>[use kthread buffers on stack instead of heap](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/4377256a4fb42556a35b05e92b63c17877d297c5)
+
+>[use kmem_cache_pool on kernfs open_node/file structs](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b465d911467f346b6931f477aad6dcb4d13aeb58)
+
+>[use kmem_cache_pool on sdcardfs sdcardfs_file_info](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/01c1f165456a1acbe4b8db4ae12222d7a67f882c)
+
 * More to come...
