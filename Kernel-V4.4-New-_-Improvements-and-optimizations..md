@@ -9,6 +9,7 @@ So with all that in mind, let's go over what can be added later to help optimize
 ## Stable branch adjustments (which also goes into Swan2000)
 
 * ~~Move some driver probes to async mode, slightly improving boot times.~~ - Done
+
 Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0bc5d75fc70e9a9aa6a62a202e6a2e8a1132fe3d), [msm_ion](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/041ca5dc83803884021bd630e17147d8efd6b32c) and [mdss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0a7eedde2d39219adc3802e5e2aed67c39a92a21).
 
 * Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.
