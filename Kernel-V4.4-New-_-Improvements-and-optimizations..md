@@ -8,12 +8,19 @@ So with all that in mind, let's go over what can be added later to help optimize
 
 ## Stable branch adjustments (which also goes into Swan2000)
 
+* ~~Move some driver probes to async mode, slightly improving boot times.~~ - Done
+Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0bc5d75fc70e9a9aa6a62a202e6a2e8a1132fe3d), [msm_ion](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/041ca5dc83803884021bd630e17147d8efd6b32c) and [mdss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0a7eedde2d39219adc3802e5e2aed67c39a92a21).
+
 * Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.
 
 
 * Improve the charging curve. It's way slower than 3.18 and stock for now, even on smaller batteries. Seems to trigger somewhere around 50%, where it goes from fast charging to slow charging.
 
-* ~~Get improved memory and string subroutines from arm's optimized routines~~ - Done.
+* ~~Introduce support for VDSO32 (slightly improves performance and battery life on ARM64, and was also supported on LGE 3.18 kernels)~~ - Done
+
+Commits: Basically everything from [this one](278f87ea623ff8bc101ecd8656c4ccf1349ac2e1) to [this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/d5935db306f468ff39da845f6b5267a07286b6be)
+
+* ~~Get improved memory and string subroutines from arm's optimized routines to prevent having to backport and extensively test those from newer kernels for newer SoCs.~~ - Done.
 
 Commits: From [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/15482a60dde3a49b65cb05b53e887f14bc033471) to [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2cf99390f1e52c2a92a5e8034c2d3a5f8025663f).
 
@@ -23,10 +30,38 @@ Commits: From [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/
 
 * ~~Update the undervolt curve of the CPU and GPU and add the possibility of toggling unsafe undervolts through a kernel CONFIG.~~ - Done in [this commit](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b3398e97f1a1897395cef9296d50b5f5fa096cbb).
 
-* Add some ARM routine optimizations, such as the ones from [xiaomi vayu](https://github.com/Jebaitedneko/android_kernel_xiaomi_vayu/commits/backport-arm64-opti).
+* ~~Add some ARM routine optimizations, such as the ones from [xiaomi vayu](https://github.com/Jebaitedneko/android_kernel_xiaomi_vayu/commits/backport-arm64-opti).~~ - No need, the optimized routines and general backports we got from xiaomi's custom 4.4 8996/8998 kernels don't need much extra porting and are far safer to use because of that. Here's a list of them:
 
-* Cherry-pick certain performance-improving commits known to be stable from kerneltoast, with some examples being [this](https://github.com/SilverQueen-Project-Development/android_kernel_xiaomi_mido/commit/73641285fcaeea49e6feb080dfe230230d80a7cc), [this](https://github.com/projects-nexus/nexus_kernel_xiaomi_gauguin/commit/210a477fc860a1b29c7fcb4355d17b181cf3f74c) and [this](https://github.com/dotOS-Devices/kernel_xiaomi_sm8250/commit/45c130ae9e360ae01e57e0f76ea3d06df0752830).
+>[ashmem backport from 4.19](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/eb027e079a6e0aa7328c6d03a5bdf95273c20277)
 
-* Try backporting some of the commits from this [V40 source](https://github.com/EmanuelCN/android_kernel_lge_sdm845/commits/twelve).
+>[ashmem build fix for 4.4](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/19862952a878a9b1f270ec0391a8113a2f5e7d6e)
+
+>[optimized strncmp](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/15482a60dde3a49b65cb05b53e887f14bc033471)
+
+>[optimized strlen](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/96e5881c550976790963b65da3decd2452bee4f9)
+
+>[optimized strcmp](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f8e1bcafb649a19482ab9e72515e73061911e601)
+
+>[optimized memcmp](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/77c41c0d11eccde1fb8218cc115494211ad1fd8b)
+
+>[prefetch on memmove and copy_template](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/315393dbaa77d60896be63f1351e9a90ea4b48d0)
+
+>[NEON optimized memchr](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/3ac15b33a01710306b1a8e6ad7bcbdac6e901c7b)
+
+>[NEON optimized strrchr](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/6c5f9fe7302721fb8bdb767855239673567255b0)
+
+>[NEON optimized strchr](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/71fe9f3446e9e8d338d755fbf1f17c05ea32ef15)
+
+>[NEON glue layer to enable the commits behind this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2cf99390f1e52c2a92a5e8034c2d3a5f8025663f)
+
+* Cherry-pick certain performance-improving commits known to be stable from kerneltoast, with some examples being [this](https://github.com/SilverQueen-Project-Development/android_kernel_xiaomi_mido/commit/73641285fcaeea49e6feb080dfe230230d80a7cc), [this](https://github.com/projects-nexus/nexus_kernel_xiaomi_gauguin/commit/210a477fc860a1b29c7fcb4355d17b181cf3f74c) and [this](https://github.com/dotOS-Devices/kernel_xiaomi_sm8250/commit/45c130ae9e360ae01e57e0f76ea3d06df0752830). Some general improvements were already cherry-picked, but not these ones... yet, as they need some backporting.
+
+* ~~Try backporting some of the commits from this [V40 source](https://github.com/EmanuelCN/android_kernel_lge_sdm845/commits/twelve).~~ - Done, though only a small subset of commits could be added, most of the others required a big restructuring. Here's most of what could be brought over:
+
+>[pagevec optimization](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/76ebed3c9311ca6fb4d3b9eb448839ff6b914bdd)
+
+>[parallel kgsl initialization](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/d5da68e71c0e4b10fcac51fa3cb0bc58075f647e)
+
+>[selinux perf improvements](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/7e67aa242fed095ed7c96353c66a9b1e78a325c3)
 
 * More to come...
