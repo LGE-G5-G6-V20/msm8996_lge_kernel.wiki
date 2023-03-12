@@ -21,7 +21,7 @@ Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lg
 
 * ~~Introduce support for VDSO32 (slightly improves performance and battery life on ARM64, and was also supported on LGE 3.18 kernels)~~ - Done
 
-Commits: Basically everything from [this one](278f87ea623ff8bc101ecd8656c4ccf1349ac2e1) to [this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/d5935db306f468ff39da845f6b5267a07286b6be)
+~Commits: Basically everything from [this one](278f87ea623ff8bc101ecd8656c4ccf1349ac2e1) to [this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/d5935db306f468ff39da845f6b5267a07286b6be)~ Those commits aren't valid anymore, since VDSO32 came as part of 4.4-new's upstream to 4.4-302 by merging Lineage's qcom_msm8998/lineage-19.1 branch.
 
 * ~~Get improved memory and string subroutines from arm's optimized routines to prevent having to backport and extensively test those from newer kernels for newer SoCs.~~ - Done.
 
