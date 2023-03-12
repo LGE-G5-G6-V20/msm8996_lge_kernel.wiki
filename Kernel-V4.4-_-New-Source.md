@@ -12,6 +12,15 @@ Many of the fixes and adjustments to LGE_8996 were also ported to this newer sou
 
 * The commit history of changes specific to the LGE 8996 trio is not the same between them, with the new source being a bit cleaner, and even fixing some minor issues along the way.
 
+* Furthermore, this new source has been upstreamed to 4.4-302 by merging lineage's msm8998 kernel branch, bringing a lot of security patches, fixes for newer android versions and general improvements and updates with it.
+
+### So this gets us the current state of all LGE_8996 4.4 kernel branches:
+
+* LGE-4.4-old-Swan2000 -> 4.4.186, based entirely on msm8996 and lacking critical fixes, kept only for documentation.
+
+* LGE-4.4-new-[Swan2000/stable] -> 4.4-205, based on msm8998 sources and containing all major device fixes for LGE's 8996 trio, although a few issues remain. It's mostly used as a fallback to test regressions on the next branch.
+
+* LGE-4.4-new[LOS/Swan2000-Upstream] -> 4.4-302, based on the same caf source as 4.4-205, but with a myriad of additions and improvements merged from lineage's qcom_msm8998/lineage-19.1 kernel branch. This one is intended to be the final edition of 4.4 on LGE_8996 and also the one we'll be working on, containing the most up-to-date sources as well as additional fixes that weren't made on 4.4-205.
 
 ## What hasn't changed that much
 
@@ -21,6 +30,6 @@ There were also no regressions that could be found at the moment, so it appears 
 
 ## Are there any new fixes?
 
-Nothing major, only the Audio over HDMI issue has been solved compared to the older source for now, those will be added to 4.4-new's pages.
+Nothing major yet, only the Audio over HDMI issue has been solved compared to the older source, as well as G6's usb issues (on [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b79a557373992ff110920cc90a69e82afd66b29f) commit) for now, those will be added to 4.4-new's pages.
 
 So since almost all of the fixes on this source are actually shared by the older one, please refer to that one in order to find out what we've been doing to port 4.4 over to LGE_8996.
