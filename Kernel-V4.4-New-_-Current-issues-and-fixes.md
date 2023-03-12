@@ -55,3 +55,20 @@
 > [Fiddle with the IrRC driver ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1531d257ec338b2319877a34a316b8dbebd7d295)
 >
 > We'll need some additional adjustments to IR if we are to fix it kernel-side without depending on the rom's consumerIR hal patches.
+
+
+# Fixes after Upstreaming
+
+### Few remaining USB crashes on LG G6:
+
+> This one was caused by vbus and power roles still trying to set properties on now-disabled power supplies on tusb422:
+> 
+> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b79a557373992ff110920cc90a69e82afd66b29f)
+
+### bcmdhd wireless driver fixes:
+
+> These fixes help make sure that those drivers (which are used by the phones) are using the correct band names on the kernel:
+> 
+> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1bc3d7a15f4fe43ece2b3217a864ab8e9bab2c23)
+> 
+> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c1a774042e8b2e80840ff347b6e84c6ea2963e34)
