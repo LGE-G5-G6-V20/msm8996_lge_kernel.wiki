@@ -63,12 +63,37 @@
 
 > This one was caused by vbus and power roles still trying to set properties on now-disabled power supplies on tusb422:
 > 
-> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b79a557373992ff110920cc90a69e82afd66b29f)
+> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e5d20614486fcb07fca37aec2a7af3e91d399516)
 
 ### bcmdhd wireless driver fixes:
 
 > These fixes help make sure that those drivers (which are used by the phones) are using the correct band names on the kernel:
 > 
-> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1bc3d7a15f4fe43ece2b3217a864ab8e9bab2c23)
+> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a3c3294950666458a010c9785697254d220b7544)
 > 
-> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c1a774042e8b2e80840ff347b6e84c6ea2963e34)
+> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e386e1cbeb788b208f2b9e9fee4d5bcd97caf430)
+
+### Minor fixups on USB code:
+
+> USB isn't perfect yet. Charging is too slow compared to 3.18, and we have a few leftover issues to iron out. So far there are the following fixes:
+>
+> [drivers: power: qcom: Remove CONFIG_LGE_PM parallel psy rename](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/7faa5bdde500ee23a5125869d097f3e2f306583b)
+
+### crypto engine driver probe fixes:
+
+> This issue has been around since 4.4's early days. But since it wasn't as critical as the other major subsystems like USB, Audio, Camera, etc. It was ignored until we upstreamed the kernel in order to comply with lineage's requirements for official support. One of the requirements is that encryption has to work (File-Based Encryption, more specifically), and the kernel needs a working crypto engine for that to happen.
+> 
+> Our issue lied on the fact that the two available drivers `QCE` and `Qcrypto` were enabled, and assigned the same `qcrypto` driver name on the kernel, which resulted in QCE failing to probe, and `Qcrypto` right after since QCE was already registered as qcrypto. This, in turn, led us to disable QCE since our platform's Qcrypto driver already has a QCE implementation of its own. The following commits made a few cleanups to the crypto drivers, and disabled QCE so that we could use Qcom's Qcrypto driver:
+>
+> [crypto: msm: make qcrypto and qcedev independent of DEBUG_FS](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/cc9561e28ed68e62406c501c770b979e4371af21)
+> 
+> [defconfig: Disable CONFIG_CRYPTO_DEV_QCE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0df2f3ad24dfd6d49c59fca552076887217d1d00)
+>
+> #### Additional notes on crypto:
+> By fixing the registration issue, the kernel logs now give the impression that part of the crypto engine is failing to probe, however, it actually seems to probe just fine. This happens because QCE fails in the beginning but Qcrypto successfully probes right after, so qce failing first is not an issue. The logs look like this:
+>
+> > qce 660000.qcedev: Qualcomm Crypto 5.3.1 device found @0x660000 `[probe fails for this driver]`
+> >
+> > `*messages about qce failing and other unrelated kernel drivers*`
+> > 
+> > qcrypto 660000.qcrypto: Qualcomm Crypto 5.3.1 device found @0x660000 `[probe succeeds on this one]`
