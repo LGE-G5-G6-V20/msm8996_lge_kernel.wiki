@@ -19,23 +19,23 @@ Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lg
 
 >[ dts: lge: Tweak some battery temp and hysteresis props. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/8157842e5241555184754bfdb210eafefef58d73), 
 >
->[ drivers: power: qcom: Implement a way of tweaking LGE charge speeds ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/540e3d33253d4d9b25d4b00035575b15f9e8e60c), 
+>[ drivers: power: qcom: Implement a way of tweaking LGE charge speeds ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/540e3d33253d4d9b25d4b00035575b15f9e8e60c)
 >
->[ dts: lge: Increase G5's SoMC typec max_curr to 2500mA to match smb ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a34b083cf6b8e26d78a6f4c3b7791b24f7618313), 
+>[ dts: lge: Increase G5's SoMC typec max_curr to 2500mA to match smb ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a34b083cf6b8e26d78a6f4c3b7791b24f7618313)
 >
->[ drivers: power: qcom: Add a new LGE_CUSTOM_CHARGE_RATES config ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1abdd7183f46e7a9c980a9b1bfe387090f1f8ad7), 
+>[ drivers: power: qcom: Add a new LGE_CUSTOM_CHARGE_RATES config ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1abdd7183f46e7a9c980a9b1bfe387090f1f8ad7)
 >
->[ drivers: power: qcom: Tweak the rates a bit for V20 and G5 ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b4bec6f9781bab31d93d76d342d10cba7807a141), 
+>[ drivers: power: qcom: Tweak the rates a bit for V20 and G5 ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b4bec6f9781bab31d93d76d342d10cba7807a141)
 >
->[ drivers: power: qcom: Tweak rates and add batt temp compensation ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/523ddb3ae7c526274519f6ee79d53ffcb9e906ad), 
+>[ drivers: power: qcom: Tweak rates and add batt temp compensation ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/523ddb3ae7c526274519f6ee79d53ffcb9e906ad)
 >
->[ drivers: power: qcom: Keep default icl_ma values for LGE devices. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/83a69802f4dce1b5086caea95a2a402c8f35920c), 
+>[ drivers: power: qcom: Keep default icl_ma values for LGE devices. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/83a69802f4dce1b5086caea95a2a402c8f35920c)
 >
 >[ dts: lge: Clean up SoMC's thermal-engine props. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/697b655139810604089964bf829bcd10281de686)
 >
 >[ "power: qcom:" + "dts: lge:" Tweak charge rates a bit more. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f24d1094e5588fd4e8f96a1635d7b95a39a085ff)
 >
->[ "power: qcom:" + "dts: lge:" Rework charging and temp readings. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/449f1fb1d66e0b3649561aa3c57a90944fb18d6c).
+>[ "power: qcom:" + "dts: lge:" Rework charging and temp readings. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/449f1fb1d66e0b3649561aa3c57a90944fb18d6c)
 
 * Fix G5's charging speeds. According to some logs, the current seldom goes beyond 500mA on a wall charger.
 
