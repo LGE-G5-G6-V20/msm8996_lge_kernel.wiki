@@ -12,7 +12,7 @@ So with all that in mind, let's go over what can be added later to help optimize
 
 Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0bc5d75fc70e9a9aa6a62a202e6a2e8a1132fe3d), [msm_ion](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/041ca5dc83803884021bd630e17147d8efd6b32c) and [mdss](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0a7eedde2d39219adc3802e5e2aed67c39a92a21).
 
-* Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.
+* ~~Pull in some CFQ I/O Scheduler patches, we could use a better scheduler to help the storage's overall performance.~~ - Done, upstreaming the kernel by merging lineage's qcom_msm8998/lineage-20 branch brought many improvements to CFQ and other I/O Schedulers.
 
 
 * ~~Improve the charging curve. It's way slower than 3.18 and stock for now, even on smaller batteries. Seems to trigger somewhere around 50%, where it goes from fast charging to slow charging.~~ - Done, it's not faster per se, just... different. Seems we can't go all the way up to 3000mA max, but we managed to devise a custom charging code for smb's driver on LGE that's a lot faster than what's provided by QCOM and SoMC's defaults. Related commits(these span multiple branches, as some were done post-upstream): 
@@ -77,7 +77,7 @@ Commits: From [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/
 
 >[NEON glue layer to enable the commits behind this one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2cf99390f1e52c2a92a5e8034c2d3a5f8025663f)
 
-* Cherry-pick certain performance-improving commits known to be stable from kerneltoast, with some examples being [this](https://github.com/SilverQueen-Project-Development/android_kernel_xiaomi_mido/commit/73641285fcaeea49e6feb080dfe230230d80a7cc), [this](https://github.com/projects-nexus/nexus_kernel_xiaomi_gauguin/commit/210a477fc860a1b29c7fcb4355d17b181cf3f74c) and [this](https://github.com/dotOS-Devices/kernel_xiaomi_sm8250/commit/45c130ae9e360ae01e57e0f76ea3d06df0752830). Some general improvements were already cherry-picked, but not these ones... yet, as they need some backporting.
+* ~~Cherry-pick certain performance-improving commits known to be stable from kerneltoast, with some examples being [this](https://github.com/SilverQueen-Project-Development/android_kernel_xiaomi_mido/commit/73641285fcaeea49e6feb080dfe230230d80a7cc), [this](https://github.com/projects-nexus/nexus_kernel_xiaomi_gauguin/commit/210a477fc860a1b29c7fcb4355d17b181cf3f74c) and [this](https://github.com/dotOS-Devices/kernel_xiaomi_sm8250/commit/45c130ae9e360ae01e57e0f76ea3d06df0752830). Some general improvements were already cherry-picked, but not these ones... yet, as they need some backporting.~~ - Done, although only [one](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/103cd5919f97a) of those has tangible benefits for our platform.
 
 * ~~Try backporting some of the commits from this [V40 source](https://github.com/EmanuelCN/android_kernel_lge_sdm845/commits/twelve).~~ - Done, though only a small subset of commits could be added, most of the others required a big restructuring. Here's most of what could be brought over:
 
