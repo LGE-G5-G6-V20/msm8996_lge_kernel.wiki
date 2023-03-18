@@ -20,7 +20,9 @@
 
 ### Audio over headphone jack on G5.
 
-> That one was a rather simple fix, we only had to remove some sink widgets by cherry-picking [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f80233664e2cbeb45a96175155a4d10cad8b4b28).
+> That one was a rather simple fix, we only had to remove some sink widgets by cherry-picking this:
+> 
+> [ qdsp6v2: Remove MM28 and MM29 for record usecase ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c68e1663677e)
 
 ### Camera:
 
