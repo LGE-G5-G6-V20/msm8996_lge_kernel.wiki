@@ -30,6 +30,6 @@ There were also no regressions that could be found at the moment, so it appears 
 
 ## Are there any new fixes?
 
-Nothing major yet, only the Audio over HDMI issue has been solved compared to the older source, as well as G6's usb issues (on [this](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b79a557373992ff110920cc90a69e82afd66b29f) commit) for now, those will be added to 4.4-new's pages.
+Nothing major yet, only the Audio over HDMI issue has been solved compared to the older source, as well as G6's usb issues. Those can be found on 4.4-new's `Current issues and fixes` page.
 
 So since almost all of the fixes on this source are actually shared by the older source, please refer to that one in order to find out what we've been doing to port 4.4 over to LGE_8996.
