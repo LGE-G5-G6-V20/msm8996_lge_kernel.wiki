@@ -65,21 +65,21 @@
 
 > This one was caused by vbus and power roles still trying to set properties on now-disabled power supplies on tusb422:
 > 
-> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e5d20614486fcb07fca37aec2a7af3e91d399516)
+> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/24ba060acfec23140b7fa4181fe51e7365692076)
 
 ### bcmdhd wireless driver fixes:
 
 > These fixes help make sure that those drivers (which are used by the phones) are using the correct band names on the kernel:
 > 
-> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a3c3294950666458a010c9785697254d220b7544)
+> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/86bee667778ee04c34e56137b171ef908528165b)
 > 
-> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e386e1cbeb788b208f2b9e9fee4d5bcd97caf430)
+> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/ae1301097ce777ef53f701c788fc4abbe9ba2a15)
 
 ### Minor fixups on USB code:
 
 > USB isn't perfect yet. Charging is too slow compared to 3.18, and we have a few leftover issues to iron out. So far there are the following fixes:
 >
-> [drivers: power: qcom: Remove CONFIG_LGE_PM parallel psy rename](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/7faa5bdde500ee23a5125869d097f3e2f306583b)
+> [drivers: power: qcom: Remove CONFIG_LGE_PM parallel psy rename](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a5f4e6b26e12476cfd6ce236b063212d484a3ce9)
 
 ### crypto engine driver probe fixes:
 
@@ -87,9 +87,9 @@
 > 
 > Our issue lied on the fact that the two available drivers `QCE` and `Qcrypto` were enabled, and assigned the same `qcrypto` driver name on the kernel, which resulted in QCE failing to probe, and `Qcrypto` right after since QCE was already registered as qcrypto. This, in turn, led us to disable QCE since our platform's Qcrypto driver already has a QCE implementation of its own. The following commits made a few cleanups to the crypto drivers, and disabled QCE so that we could use Qcom's Qcrypto driver:
 >
-> [crypto: msm: make qcrypto and qcedev independent of DEBUG_FS](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/cc9561e28ed68e62406c501c770b979e4371af21)
+> [crypto: msm: make qcrypto and qcedev independent of DEBUG_FS](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/799bc07e0d8008759fe580a177fd77040c05cb05)
 > 
-> [defconfig: Disable CONFIG_CRYPTO_DEV_QCE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0df2f3ad24dfd6d49c59fca552076887217d1d00)
+> [defconfig: Disable CONFIG_CRYPTO_DEV_QCE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a2a776df373f58e1b6bdb017120d26454d770be2)
 >
 > #### Additional notes on crypto:
 > By fixing the registration issue, the kernel logs now give the impression that part of the crypto engine is failing to probe, however, it actually seems to probe just fine. This happens because QCE fails in the beginning but Qcrypto successfully probes right after, so qce failing first is not an issue. The logs look like this:
@@ -99,3 +99,20 @@
 > > `*messages about qce failing and other unrelated kernel drivers*`
 > > 
 > > qcrypto 660000.qcrypto: Qualcomm Crypto 5.3.1 device found @0x660000 `[probe succeeds on this one]`
+
+### G5's i2c issues on HDMI 
+
+> The G5 was plagued with i2c issues throughout 4.4, and HDMI was no exception, with slimport7816 throwing multiple `i2c-msm-v2 757a000.i2c: NACK: slave not responding` errors. Those were sorted out by modernizing the drivers, removing unused stuff and fixing gpio, all of which was done by three commits:
+>
+> [ video: slimport: Remove unused drivers from LG ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/68f86cb5a160744e3fc7a707728d24b687180898)
+> 
+> [ dts: lge: Remove superfluous mdss_hdmi_tx node ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/76f3b1d73c2cf6f48f09dbccec163bca9d7c6d15)
+> 
+> [ video: slimport: anx7816: Clean up and fix gpio ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/be534d1f1f275108a2647090fcc73e5637b55e1d)
+
+
+### G5's Volume up button not working
+
+> This one turned out to be relatively small, only needing a few tweaks to our device trees to remove duplicate nodes and definitions that are already present on qcom's dts files such as msm8996-mtp:
+>
+> [ dts: lge: Cleanup gpio keys ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b6ac08864c9909ed10567bbc6552ce8cf51ad452)
