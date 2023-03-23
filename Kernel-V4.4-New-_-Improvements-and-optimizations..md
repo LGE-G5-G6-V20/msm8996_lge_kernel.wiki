@@ -31,11 +31,11 @@ Commits: A few examples are: [icnss](https://github.com/LGE-G5-G6-V20/msm8996_lg
 >
 >[ drivers: power: qcom: Keep default icl_ma values for LGE devices. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/83a69802f4dce1b5086caea95a2a402c8f35920c)
 >
->[ dts: lge: Clean up SoMC's thermal-engine props. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/697b655139810604089964bf829bcd10281de686)
+>[ dts: lge: Clean up SoMC's thermal-engine props. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/8e20062b98c19ca0a58615c2a6fb7f92bcf911e8)
 >
->[ "power: qcom:" + "dts: lge:" Tweak charge rates a bit more. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f24d1094e5588fd4e8f96a1635d7b95a39a085ff)
+>[ "power: qcom:" + "dts: lge:" Tweak charge rates a bit more. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2eb9a7bf193b15f361b3ddaa3624fe35719ce56e)
 >
->[ "power: qcom:" + "dts: lge:" Rework charging and temp readings. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/449f1fb1d66e0b3649561aa3c57a90944fb18d6c)
+>[ "power: qcom:" + "dts: lge:" Rework charging and temp readings. ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/abfdba1ae3c5f401e5dd7da36d3a59215dab23fa)
 
 * Fix G5's charging speeds. According to some logs, the current seldom goes beyond 500mA on a wall charger.
 
