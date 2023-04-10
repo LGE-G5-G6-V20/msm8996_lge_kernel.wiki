@@ -43,7 +43,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Microphone | Works | Works | Works
 |FM Radio | Works | Untested | Works
 |USB charging | Works | Works | Works
-|USB OTG | Works* | Untested | Works*
+|USB OTG | Works* | Works | Works*
 |Audio over HDMI | Works | Unavailable | Works
 |Temp sensors | Works | Works | Works
 |Infrared | Works | Unavailable | Works
@@ -54,7 +54,7 @@ For features with an appended asterisk, refer to the section right below this ta
 
 ### What works, but is either finicky or has major caveats:
 
-> * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be)
+> * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be, it mostly affects G5 and V20 as those have a lot more complex OTG support)
 > * Camera (freezes randomly on the V20 and less so on G5, seems to stem from our outdated blobs)
 
 ### What doesn't work
