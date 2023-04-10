@@ -10,23 +10,23 @@ For features with an appended asterisk, refer to the section right below this ta
 | --| -- | -- | --
 |Boot | Works | Works | Works
 |Bluetooth | Works | Works | Works
-|Video over USBC | Works | Untested | Works
+|Video over USBC | Works | Unavailable | Works
 |Touch | Works | Works | Works
 |Wi-fi | Works(2.4GHz) | Works (2.4GHz) | Works (2.4 & 5GHz)
 |Hotspot | Works(2.4GHz) | Works (2.4GHz) | Works (2.4 & 5GHz)
 |Fingerprint | Works | Works | Works
 |Gyroscope | Works | Works | Works
-|Proximity Sensor | Works | Untested | Works
-|Light Sensor | Works | Untested | Works
+|Proximity Sensor | Works | Works | Works
+|Light Sensor | Works | Works | Works
 |Display | Works | Works | Works
-|Barometer | Works | Untested | Works
+|Barometer | Works | Works | Works
 |Compass | Works | Works | Works
 |Accelerometer | Works | Works | Works
-|Other LGE/QTI sensors | Works | Untested | Works
-|GPS | Works | Untested | Works
-|Calls over 3G | Untested | Untested | Works
+|Other LGE/QTI sensors | Works | Works | Works
+|GPS | Works | Works | Works
+|Calls over 3G | Works | Works | Works
 |Calls over 4G | Not working* | Not working* | Not working*
-|Cellular data | Untested | Untested | Works
+|Cellular data | Works | Works | Works
 |MSM8996 clock scaling | Works | Works | Works
 |SoC Audio drivers | Works | Works | Works
 |Adreno KGSL stack | Works | Works | Works
@@ -34,20 +34,20 @@ For features with an appended asterisk, refer to the section right below this ta
 |Media decoding | Works | Works | Works
 |Battery detection | Works | Works | Works
 |NFC | Untested | Untested | Works
-|MicroSD slot | Untested | Untested | Works
-|Screen Recorder | Untested | Untested | Works
+|MicroSD slot | Works | Works | Works
+|Screen Recorder | Works | Works | Works
 |USB gadget mode | Works | Works | Works
 |Speaker and Headphone Jack | Works | Works | Works
 |Quad-DAC | Unavailable(module) | Untested | Works
 |Wireless Charging | Unavailable | Works | Unavailable
 |Microphone | Works | Works | Works
-|FM Radio | Works | Not working | Works
+|FM Radio | Works | Untested | Works
 |USB charging | Works | Works | Works
 |USB OTG | Works* | Untested | Works*
 |Audio over HDMI | Works | Unavailable | Works
 |Temp sensors | Works | Works | Works
-|Infrared | Works* | Unavailable | Works*
-|Camera | Untested | Works | Works*
+|Infrared | Works | Unavailable | Works
+|Camera | Works* | Works | Works*
 |Ethernet over USBC | Unavailable? | Unavailable? | Works
 |Modules support | Not working | Unavailable | Unavailable
 |Waterproof property | Unavailable | Not working | Unavailable
@@ -55,8 +55,7 @@ For features with an appended asterisk, refer to the section right below this ta
 ### What works, but is either finicky or has major caveats:
 
 > * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be)
-> * Infrared (Kernel-side too, it's been buggy for years, but some improvements were done in the suspend modes) (G5/V20)
-> * Camera (freezes randomly on the V20, and we're not sure if it's due to LGE's code in the kernel, or blob issues)
+> * Camera (freezes randomly on the V20 and less so on G5, seems to stem from our outdated blobs)
 
 ### What doesn't work
 
@@ -64,7 +63,3 @@ For features with an appended asterisk, refer to the section right below this ta
 
 
 We might be missing some of those phones' features, so this section will be updated to include them as we discover and/or fix things.
-
-### Possible steps to get the remaining features working
-
-> * The infrared blaster currently hangs after sending a pattern, only responding again after suspending and resuming. Possible approaches are altering the IR Hal to deal with that; finding a way to force the driver to "restart" a few milliseconds after sending the pattern; or tracking the bug down to qcom's serial drivers, since IR worked on older revisions of 3.18.
