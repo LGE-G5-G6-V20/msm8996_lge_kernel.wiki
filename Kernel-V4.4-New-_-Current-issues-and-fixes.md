@@ -4,7 +4,7 @@
 
 * ~~Camera doesn't work: It's close, but still fails when trying to actually use it. Seems to be something on ISP.~~ - Fixed, for the V20 and G6 at least. Details in the `Fixes` section below.
 
-* Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.
+* ~~Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.~~ - Fixed (finally!). Details in the `Fixes` section below.
 
 # Fixes
 
@@ -116,3 +116,11 @@
 > This one turned out to be relatively small, only needing a few tweaks to our device trees to remove duplicate nodes and definitions that are already present on qcom's dts files such as msm8996-mtp:
 >
 > [ dts: lge: Cleanup gpio keys ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b6ac08864c9909ed10567bbc6552ce8cf51ad452)
+
+### Infrared blaster getting stuck (ever since 3.18)
+
+> No wonder it was an issue for so long. The infrared was broken by some updates to binder_alloc. Namely adjustments that touched page_update, vma and memmap logic, which handle how binder structs are allocated and freed in memory.
+> 
+> Note: This might receive some improvements later, as the current patch isn't that clean and possibly adjusts way more code than it should.
+>
+> [ drivers: android: Patch some binder_alloc sections to fix IR ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/31ec203e4db97f8cf9e258ad78e3699b1470fa62)
