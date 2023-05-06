@@ -123,4 +123,10 @@
 > 
 > Note: This might receive some improvements later, as the current patch isn't that clean and possibly adjusts way more code than it should.
 >
-> [ drivers: android: Patch some binder_alloc sections to fix IR ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/31ec203e4db97f8cf9e258ad78e3699b1470fa62)
+> [ drivers: android: Patch some binder_alloc sections to fix IR ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b18bb7d50e01034bd4f92d9b43948c426eb76765)
+
+### Display static on officially unlocked US996 models
+
+> This happened because us996 builds assumed the device was unlocked with the dirtysanta exploit, while in fact us996 is the only v20 model that can (or rather, could) have its bootloader officially unlocked, removing the need for any display patches needed by models unlocked via the exploit. At the end of the day, separating US996 into two separate variants with and without the dirtysanta fix-ups solved the problem, since Lineage now has separate trees for those as well.
+>
+> [defconfig: Separate officially unlocked US996 and Dirtysanta US996](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/48119f2a1331f479984180828685fa840ff4798e)
