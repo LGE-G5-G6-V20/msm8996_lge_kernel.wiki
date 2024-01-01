@@ -1,8 +1,4 @@
-# Why Android 11?
-
-While we already have 12.1 booting at this stage, this table focuses on 11 since all those features are known to work in 3.18 to some extent, and we can't run 3.18 on 12+ without some major compromises. So 11 is a great way of testing issues with the kernel.
-
-## Table of features
+# Table of features
 
 For features with an appended asterisk, refer to the section right below this table.
 
@@ -12,8 +8,8 @@ For features with an appended asterisk, refer to the section right below this ta
 |Bluetooth | Works | Works | Works
 |Video over USBC | Works | Unavailable | Works
 |Touch | Works | Works | Works
-|Wi-fi | Works(2.4GHz) | Works (2.4GHz) | Works (2.4 & 5GHz)
-|Hotspot | Works(2.4GHz) | Works (2.4GHz) | Works (2.4 & 5GHz)
+|Wi-fi | Works(2.4GHz & 5GHz) | Works (2.4GHz & 5GHz) | Works (2.4GHz & 5GHz)
+|Hotspot | Works(2.4GHz)* | Works (2.4GHz)* | Works (2.4GHz)*
 |Fingerprint | Works | Works | Works
 |Gyroscope | Works | Works | Works
 |Proximity Sensor | Works | Works | Works
@@ -30,7 +26,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |MSM8996 clock scaling | Works | Works | Works
 |SoC Audio drivers | Works | Works | Works
 |Adreno KGSL stack | Works | Works | Works
-|Vibration(needs selinux permissive) | Works | Works | Works
+|Vibration | Works | Works | Works
 |Media decoding | Works | Works | Works
 |Battery detection | Works | Works | Works
 |NFC | Untested | Untested | Works
@@ -41,7 +37,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Quad-DAC | Unavailable(module) | Untested | Works
 |Wireless Charging | Unavailable | Works | Unavailable
 |Microphone | Works | Works | Works
-|FM Radio | Works | Untested | Works
+|FM Radio | Not working* | Untested | Not working*
 |USB charging | Works | Works | Works
 |USB OTG | Works* | Works | Works*
 |Audio over HDMI | Works | Unavailable | Works
@@ -56,6 +52,9 @@ For features with an appended asterisk, refer to the section right below this ta
 
 > * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be, it mostly affects G5 and V20 as those have a lot more complex OTG support)
 > * Camera (freezes randomly on the V20 and less so on G5, seems to stem from our outdated blobs)
+> * Hotspot 5GHz isn't available at all on all three devices, and they do have hardware support for 5GHz hotspot.
+> * FM Radio worked in LOS 19.1 where it was possible to use the BRCM V4L2 Bluetooth+FM driver. However, in LOS 20 and onwards this driver doesn't work properly, which forced us to move back to the BCM43xx BT-only driver for now.
+
 
 ### What doesn't work
 
