@@ -28,25 +28,25 @@
 
 > Not sure if it works for all phones yet, but it's confirmed to work on V20 & G6 now and we already have some fixes in place:
 >
-> [Disable MSM's legacy camera](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/c198d5e198132c00d9bee3e7d7f5c13bd5d0719e)
+> [Disable MSM's legacy camera](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/46edc938a11d)
 >
-> [fix for older blobs](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/e8d9bf5e2e107aca42ea3af609af8a0559ace0c8)
+> [fix for older blobs](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/822b453daa1d)
 >
-> [Adjust the LGE ifdefs in msmb_camera.h](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2a76a9721426a87355551e54eda9804fc419066e)
+> [Adjust the LGE ifdefs in msmb_camera.h](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/280a09411387)
 >
-> [Make LGE additions be easier to toggle](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/51bf290f6bfeda89a075afe91fe0fde792bc37bf)
+> [Make LGE additions be easier to toggle](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/4e366cf4b05e)
 >
-> [msm: camera: sensor: Fix video node creation](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0b503883f2d7b827106af37e41ac2eb97b53715f)
+> [msm: camera: sensor: Fix video node creation](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/eec80111f2df)
 >
 > [~~Revert "msm: camera: sensor: Add OIS read functionality"~~](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/0eb976a86fbe546bf88a550f65704aa11bfe9118) - Removed, doesn't help.
 >
-> [msm: camera: isp: Fix memory leaks in vfe probe](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/3f6e998db7a8ba29045fb4f0a7fb2a21b2b72608)
+> [msm: camera: isp: Fix memory leaks in vfe probe](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a7589ba20fa5)
 >
-> [camera: isp: Add an LGE ifdef for vfe_fuse attribution](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1b7c61b35d4f8c9b70fdc80c3dee69b1830eb01b)
+> [camera: isp: Add an LGE ifdef for vfe_fuse attribution](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/523ff89ecb5f)
 >
-> [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2b28d7b029d628eab1501ba4b49449147e12da50)
+> [camera_v2: Add a workaround to VIDIOC_MSM_ISP_AHB_CLK_CFG cmd](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/9e2d2e5e266b)
 >
-> [defconfig: Disable LGE_CAM_PREVIEW_TUNE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/91a460bb811761d474ae2983a7574c2ae4e50f08)
+> [defconfig: Disable LGE_CAM_PREVIEW_TUNE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/52cff7c9f881)
 >
 > It's a good idea to go back and see if any of those commits can be reverted later.
 
@@ -54,7 +54,7 @@
 
 > As of yet, we only have a single commit that helps it work better: 
 > 
-> [Fiddle with the IrRC driver ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/1531d257ec338b2319877a34a316b8dbebd7d295)
+> [Fiddle with the IrRC driver ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a978d5af548f)
 >
 > We'll need some additional adjustments to IR if we are to fix it kernel-side without depending on the rom's consumerIR hal patches.
 
@@ -65,21 +65,21 @@
 
 > This one was caused by vbus and power roles still trying to set properties on now-disabled power supplies on tusb422:
 > 
-> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/24ba060acfec23140b7fa4181fe51e7365692076)
+> [Fix some general errors on G6's usb driver](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/f680ec088728)
 
 ### bcmdhd wireless driver fixes:
 
 > These fixes help make sure that those drivers (which are used by the phones) are using the correct band names on the kernel:
 > 
-> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/86bee667778ee04c34e56137b171ef908528165b)
+> [bcmdhd: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/df94cb4f43b5)
 > 
-> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/ae1301097ce777ef53f701c788fc4abbe9ba2a15)
+> [bcmdhd_ext: Move from IEEE80211_BAND to NL80211_BAND](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/39d780640ba9)
 
 ### Minor fixups on USB code:
 
 > USB isn't perfect yet. Charging is too slow compared to 3.18, and we have a few leftover issues to iron out. So far there are the following fixes:
 >
-> [drivers: power: qcom: Remove CONFIG_LGE_PM parallel psy rename](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a5f4e6b26e12476cfd6ce236b063212d484a3ce9)
+> [drivers: power: qcom: Remove CONFIG_LGE_PM parallel psy rename](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/fc985e78919b)
 
 ### crypto engine driver probe fixes:
 
@@ -87,9 +87,9 @@
 > 
 > Our issue lied on the fact that the two available drivers `QCE` and `Qcrypto` were enabled, and assigned the same `qcrypto` driver name on the kernel, which resulted in QCE failing to probe, and `Qcrypto` right after since QCE was already registered as qcrypto. This, in turn, led us to disable QCE since our platform's Qcrypto driver already has a QCE implementation of its own. The following commits made a few cleanups to the crypto drivers, and disabled QCE so that we could use Qcom's Qcrypto driver:
 >
-> [crypto: msm: make qcrypto and qcedev independent of DEBUG_FS](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/799bc07e0d8008759fe580a177fd77040c05cb05)
+> [crypto: msm: make qcrypto and qcedev independent of DEBUG_FS](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/747a7b7854e0)
 > 
-> [defconfig: Disable CONFIG_CRYPTO_DEV_QCE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/a2a776df373f58e1b6bdb017120d26454d770be2)
+> [defconfig: Disable CONFIG_CRYPTO_DEV_QCE](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/5723ca855981)
 >
 > #### Additional notes on crypto:
 > By fixing the registration issue, the kernel logs now give the impression that part of the crypto engine is failing to probe, however, it actually seems to probe just fine. This happens because QCE fails in the beginning but Qcrypto successfully probes right after, so qce failing first is not an issue. The logs look like this:
@@ -104,18 +104,18 @@
 
 > The G5 was plagued with i2c issues throughout 4.4, and HDMI was no exception, with slimport7816 throwing multiple `i2c-msm-v2 757a000.i2c: NACK: slave not responding` errors. Those were sorted out by modernizing the drivers, removing unused stuff and fixing gpio, all of which was done by three commits:
 >
-> [ video: slimport: Remove unused drivers from LG ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/68f86cb5a160744e3fc7a707728d24b687180898)
+> [ video: slimport: Remove unused drivers from LG ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/cab25ef7f70c)
 > 
-> [ dts: lge: Remove superfluous mdss_hdmi_tx node ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/76f3b1d73c2cf6f48f09dbccec163bca9d7c6d15)
+> [ dts: lge: Remove superfluous mdss_hdmi_tx node ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/6734c06667cd)
 > 
-> [ video: slimport: anx7816: Clean up and fix gpio ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/be534d1f1f275108a2647090fcc73e5637b55e1d)
+> [ video: slimport: anx7816: Clean up and fix gpio ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/d6e850ca69fb)
 
 
 ### G5's Volume up button not working
 
 > This one turned out to be relatively small, only needing a few tweaks to our device trees to remove duplicate nodes and definitions that are already present on qcom's dts files such as msm8996-mtp:
 >
-> [ dts: lge: Cleanup gpio keys ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b6ac08864c9909ed10567bbc6552ce8cf51ad452)
+> [ dts: lge: Cleanup gpio keys ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/5ebe29d24e7a)
 
 ### Infrared blaster getting stuck (ever since 3.18)
 
@@ -123,10 +123,10 @@
 > 
 > Note: This might receive some improvements later, as the current patch isn't that clean and possibly adjusts way more code than it should.
 >
-> [ drivers: android: Patch some binder_alloc sections to fix IR ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/b18bb7d50e01034bd4f92d9b43948c426eb76765)
+> [ drivers: android: Patch some binder_alloc sections to fix IR ](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/31ec203e4db9)
 
 ### Display static on officially unlocked US996 models
 
 > This happened because us996 builds assumed the device was unlocked with the dirtysanta exploit, while in fact us996 is the only v20 model that can (or rather, could) have its bootloader officially unlocked, removing the need for any display patches needed by models unlocked via the exploit. At the end of the day, separating US996 into two separate variants with and without the dirtysanta fix-ups solved the problem, since Lineage now has separate trees for those as well.
 >
-> [defconfig: Separate officially unlocked US996 and Dirtysanta US996](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/48119f2a1331f479984180828685fa840ff4798e)
+> [defconfig: Separate officially unlocked US996 and Dirtysanta US996](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/62e3281807ab)
