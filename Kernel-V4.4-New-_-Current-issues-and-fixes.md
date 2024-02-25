@@ -6,6 +6,8 @@
 
 * ~~Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.~~ - Fixed (finally!). Details in the `Fixes` section below.
 
+* ~~5Ghz hotspot doesn't work.~~ - Fixed. Details in the `Fixes` section below.
+
 * ~~LineageOS Charge limiter doesn't work and makes the phone constantly switch between charging and not charging.~~ - Fixed. Details in the `Fixes` section below.
 
 * ~~Wired headset buttons don't work for some reason.~~ - Fixed. Details in the `Fixes` section below.
@@ -146,3 +148,9 @@
 > A rather common case of LGE stuff doing more harm than good. Removing all of it from our wcd drivers fixed this issue, while also making their code much cleaner since we don't use any of LGE's additions in there anymore
 >
 > [ASoC: wcd*: Remove LGE code from wcd-mbhc and wcd9335.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/48753875c8286b159a5aef2f1c08108864060f4f)
+
+### 5GHz hotspot doesn't work
+
+> Wasn't a kernel issue, instead it was fixed by disabling support for softAP IEEE80211AC on our msm8996-common tree:
+>
+> [msm8996-common: Disable support for softAP IEEE80211AC](https://github.com/LineageOS/android_device_lge_msm8996-common/commit/cd758d12df50357e0188756e68f8f6a5d6b58a18)
