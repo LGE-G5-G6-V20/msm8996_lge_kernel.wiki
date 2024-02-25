@@ -6,6 +6,10 @@
 
 * ~~Infrared Blaster: It's in the "almost works" territory ever since 3.18 got updated. Currently we have some minor improvements to it in the form of suspend/resume routines that not only improve power consumption, but also help it work a bit better at sending signals.~~ - Fixed (finally!). Details in the `Fixes` section below.
 
+* ~~LineageOS Charge limiter doesn't work and makes the phone constantly switch between charging and not charging.~~ - Fixed. Details in the `Fixes` section below.
+
+* ~~Wired headset buttons don't work for some reason.~~ - Fixed. Details in the `Fixes` section below.
+
 # Fixes
 
 ### Audio over HDMI: 
@@ -130,3 +134,15 @@
 > This happened because us996 builds assumed the device was unlocked with the dirtysanta exploit, while in fact us996 is the only v20 model that can (or rather, could) have its bootloader officially unlocked, removing the need for any display patches needed by models unlocked via the exploit. At the end of the day, separating US996 into two separate variants with and without the dirtysanta fix-ups solved the problem, since Lineage now has separate trees for those as well.
 >
 > [defconfig: Separate officially unlocked US996 and Dirtysanta US996](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/62e3281807ab)
+
+### LineageOS Charge limiter not working
+
+> This one was just a matter of working around whatever lineage was doing by making SoMC kick in whenever it detected that something was trying to limit the charge level.
+>
+> [drivers: power: Use SoMC's built-in structures for charge limiting](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/2e7656be096155ef1d2c838dbe2af64d05368ffc)
+
+### Wired headset buttons don't work for some reason
+
+> A rather common case of LGE stuff doing more harm than good. Removing all of it from our wcd drivers fixed this issue, while also making their code much cleaner since we don't use any of LGE's additions in there anymore
+>
+> [ASoC: wcd*: Remove LGE code from wcd-mbhc and wcd9335.](https://github.com/LGE-G5-G6-V20/msm8996_lge_kernel/commit/48753875c8286b159a5aef2f1c08108864060f4f)
