@@ -9,7 +9,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Video over USBC | Works | Unavailable | Works
 |Touch | Works | Works | Works
 |Wi-fi | Works(2.4GHz & 5GHz) | Works (2.4GHz & 5GHz) | Works (2.4GHz & 5GHz)
-|Hotspot | Works(2.4GHz)* | Works (2.4GHz)* | Works (2.4GHz)*
+|Hotspot | Works(2.4GHz & 5GHz) | Works (2.4GHz & 5GHz) | Works (2.4GHz & 5GHz)
 |Fingerprint | Works | Works | Works
 |Gyroscope | Works | Works | Works
 |Proximity Sensor | Works | Works | Works
@@ -34,6 +34,7 @@ For features with an appended asterisk, refer to the section right below this ta
 |Screen Recorder | Works | Works | Works
 |USB gadget mode | Works | Works | Works
 |Speaker and Headphone Jack | Works | Works | Works
+|Headphone Buttons | Works | Works | Works
 |Quad-DAC | Unavailable(module) | Untested | Works
 |Wireless Charging | Unavailable | Works | Unavailable
 |Microphone | Works | Works | Works
@@ -52,7 +53,6 @@ For features with an appended asterisk, refer to the section right below this ta
 
 > * USB OTG (Most of the time it works, but the *ATTACHED_SNK* USB state isn't working as it should be, it mostly affects G5 and V20 as those have a lot more complex OTG support)
 > * Camera (freezes randomly on the V20 and less so on G5, seems to stem from our outdated blobs)
-> * Hotspot 5GHz isn't available at all on all three devices, and they do have hardware support for 5GHz hotspot.
 > * FM Radio worked in LOS 19.1 where it was possible to use the BRCM V4L2 Bluetooth+FM driver. However, in LOS 20 and onwards this driver doesn't work properly, which forced us to move back to the BCM43xx BT-only driver for now.
 
 
