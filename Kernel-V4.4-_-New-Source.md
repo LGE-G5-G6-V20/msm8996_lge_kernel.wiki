@@ -16,20 +16,12 @@ Many of the fixes and adjustments to LGE_8996 were also ported to this newer sou
 
 ### So this gets us the current state of all LGE_8996 4.4 kernel branches:
 
-* LGE-4.4-old-Swan2000 -> 4.4.186, based entirely on msm8996 and lacking critical fixes, kept only for documentation.
+* Swan2000-old -> 4.4.186, based entirely on msm8996 and lacking critical fixes, kept only for documentation.
 
-* LGE-4.4-new-[Swan2000/stable] -> 4.4-205, based on msm8998 sources and containing all major device fixes for LGE's 8996 trio, although a few issues remain. It's mostly used as a fallback to test regressions on the next branch.
-
-* LGE-4.4-new-[Lineage-20/Swan2000-LOS20] -> 4.4-302, based on the same caf source as 4.4-205, but with a myriad of additions and improvements merged from lineage's qcom_msm8998/lineage-20 kernel branch. This one is intended to be the final edition of 4.4 on LGE_8996 and also the one we'll be working on, containing the most up-to-date sources as well as additional fixes that weren't made on 4.4-205.
+* Swan2000-lineage-xx -> 4.4-302, based on the same caf source as 4.4-205 from LA.UM.8.4.1.c25-03000-8x98.0, but with a myriad of additions and improvements merged from lineage's qcom_msm8998/lineage-2x kernel branch. This one is intended to be the final edition of 4.4 on LGE_8996 and also the one we'll be working on, containing the most up-to-date sources.
 
 ## What hasn't changed that much
 
 In short, all of the steps done to get the old source working on the lge trio still apply to this newer source, with the amount of commit and their hashes being the only major difference on most of them.
 
-There were also no regressions that could be found at the moment, so it appears the source can be used as the default and so we'll be moving forward with it, which means that all the next developments will be documented in the new source's pages.
-
-## Are there any new fixes?
-
-Nothing major yet, only the Audio over HDMI issue has been solved compared to the older source, as well as G6's usb issues. Those can be found on 4.4-new's `Current issues and fixes` page.
-
-So since almost all of the fixes on this source are actually shared by the older source, please refer to that one in order to find out what we've been doing to port 4.4 over to LGE_8996.
+There were also no regressions that could be found at the moment, so it appears the source can be used as the default and we'll be moving forward with it, which means that all the next developments will be documented in the new source's pages.
